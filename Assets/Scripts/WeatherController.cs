@@ -62,7 +62,7 @@ public class WeatherController : MonoBehaviour {
     private void UpdateEnvironment(string weatherCondition, int hour) {
         bool isNight = (hour < 6 || hour >= 20);
         bool isSunrise = (hour >= 6 && hour < 8);
-        bool isSunset = (hour >= 18 && hour < 20);
+        bool isSunset = (hour >= 17 && hour < 20);
         if (weatherCondition.Contains("snow")) {
             RenderSettings.skybox = snowySkybox;
             SetSun(0.5f, new Color(0.8f, 0.9f, 1.0f)); 
@@ -83,6 +83,10 @@ public class WeatherController : MonoBehaviour {
         else if (weatherCondition.Contains("cloud")) {
             RenderSettings.skybox = sunlessSkybox;
             SetSun(0.8f, new Color(0.85f, 0.85f, 0.85f));
+        }
+        else {
+            RenderSettings.skybox = daySkybox;
+            SetSun(0.7f, new Color(1.0f, 0.65f, 0.4f)); 
         }
         DynamicGI.UpdateEnvironment();
     }
